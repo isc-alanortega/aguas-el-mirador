@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aguas Frescas El Mirador | Experiencia Refrescante y Calidad ISO</title>
+  <meta name="description" content="Aguas Frescas El Mirador: Horchata, Jamaica, Limón con Chía y Rompope de temporada. Arma tu pedido para tiendas, eventos o surtido general con calidad certificada ISO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Canvas de burbujas reactivas a la velocidad del scroll -->
+  <canvas id="bubbleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Barra de progreso líquida superior -->
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Navegación flotante moderna -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand">
+        <img src="assets/logo.jpg" alt="Logo Aguas Frescas El Mirador" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">El Mirador</span>
+          <span class="brand-sub">Aguas Frescas</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#armador">Arma tu Pedido</a>
+        <a href="#ventas">Tiendas y Eventos</a>
+        <a href="#beneficios">Calidad ISO</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a
+          href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20productos."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm magnetic"
+        >
+          <span>Pedir por WhatsApp</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section con Parallax 3D -->
+  <section class="hero" id="inicio" data-theme="hero">
+    <div class="hero-bg-shapes">
+      <div class="blob blob-orange" data-parallax="0.18"></div>
+      <div class="blob blob-lime" data-parallax="-0.14"></div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="badge-pill">
+          <span class="dot"></span>
+          Frescura 100% Artesanal · Calidad Certificada ISO
+        </div>
+        <h1>
+          Sabor que <span class="text-gradient">fluye</span> y refresca cada momento
+        </h1>
+        <p class="hero-desc">
+          En <strong>Aguas Frescas El Mirador</strong> combinamos recetas tradicionales con procesos certificados ISO. Listas para tu tienda, evento o refrigerador.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#armador" class="btn btn-primary btn-lg magnetic">
+            <span>Armar mi Pedido Interactivo</span>
+            <span class="arrow">↓</span>
+          </a>
+          <a href="#catalogo" class="btn btn-outline btn-lg magnetic">Explorar Sabores</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong class="counter" data-target="4">0</strong><span>+ Sabores estrella</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong>ISO</strong><span>Calidad certificada</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <strong class="counter" data-target="100">0</strong><span>% Sabor natural</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-1">
+        <div class="hero-showcase" id="heroShowcase">
+          <div class="showcase-card main-card tilt-card" data-parallax="-0.06" data-lightbox="assets/horchata.jpg" data-title="Horchata · 1 Litro" data-desc="La tradición que refresca tu alma. Cremosa y con el toque perfecto de canela.">
+            <img src="assets/horchata.jpg" alt="Agua de Horchata El Mirador" />
+            <span class="showcase-tag">🔥 Más vendida</span>
+          </div>
+          <div class="showcase-card side-card top-card tilt-card" data-parallax="0.08" data-lightbox="assets/limon-chia.jpg" data-title="Limón con Chía · 500 ml" data-desc="Con la frescura cítrica que solo Aguas El Mirador te puede dar.">
+            <img src="assets/limon-chia.jpg" alt="Agua de Limón con Chía El Mirador" />
+          </div>
+          <div class="showcase-card side-card bottom-card tilt-card" data-parallax="-0.09" data-lightbox="assets/jamaica.jpg" data-title="Jamaica Natural · 1 Litro" data-desc="Auténtica infusión de flor de jamaica natural, fresca y ligera.">
+            <img src="assets/jamaica.jpg" alt="Agua de Jamaica El Mirador" />
+          </div>
+          <div class="floating-badge" data-parallax="0.12">
+            <div class="floating-icon">✓</div>
+            <div>
+              <strong>Calidad ISO</strong>
+              <span>Sellado higiénico garantizado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cinta Cinética Infinita Automática -->
+  <div class="marquee-wrapper" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>HORCHATA TRADICIONAL</span>
+        <span class="sep">✦</span>
+        <span>JAMAICA NATURAL</span>
+        <span class="sep">✦</span>
+        <span>LIMÓN CON CHÍA</span>
+        <span class="sep">✦</span>
+        <span>ROMPOPE DE TEMPORADA</span>
+        <span class="sep">✦</span>
+        <span>CALIDAD CERTIFICADA ISO</span>
+        <span class="sep">✦</span>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span>HORCHATA TRADICIONAL</span>
+        <span class="sep">✦</span>
+        <span>JAMAICA NATURAL</span>
+        <span class="sep">✦</span>
+        <span>LIMÓN CON CHÍA</span>
+        <span class="sep">✦</span>
+        <span>ROMPOPE DE TEMPORADA</span>
+        <span class="sep">✦</span>
+        <span>CALIDAD CERTIFICADA ISO</span>
+        <span class="sep">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo de Productos con Tilt 3D y Glow -->
+  <section class="section catalogo-section" id="catalogo" data-theme="catalogo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Catálogo Interactivo</span>
+        <h2>Sabores que conquistan al primer trago</h2>
+        <p>Pasa el cursor sobre cada botella, haz clic para verla en alta resolución o pídela al instante por WhatsApp.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">Todos los sabores</button>
+        <button class="filter-btn" data-filter="clasico">Clásicos 1 Litro</button>
+        <button class="filter-btn" data-filter="refrescante">Refrescantes 500 ml</button>
+        <button class="filter-btn" data-filter="temporada">Edición Temporada</button>
+      </div>
+
+      <div class="product-grid">
+        <!-- Horchata -->
+        <article class="product-card tilt-card reveal" data-category="clasico">
+          <div class="card-glow"></div>
+          <div class="product-img-wrap" data-lightbox="assets/horchata.jpg" data-title="Horchata · 1 Litro" data-desc="La tradición que refresca tu alma. Bebida sabor horchata con el balance perfecto de arroz y canela, lista para disfrutar bien fría.">
+            <img src="assets/horchata.jpg" alt="Horchata El Mirador 1L" loading="lazy" />
+            <span class="product-badge badge-orange">1 Litro</span>
+            <button class="zoom-btn" aria-label="Ver imagen de Horchata en grande">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">Clásico Tradicional</div>
+            <h3>Horchata</h3>
+            <p>La tradición que refresca tu alma. Cremosa, suave y con auténtico aroma a canela.</p>
+            <div class="product-footer">
+              <a
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Horchata%20(1L).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-card"
+              >
+                Pedir Horchata →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Jamaica -->
+        <article class="product-card tilt-card reveal delay-1" data-category="clasico">
+          <div class="card-glow"></div>
+          <div class="product-img-wrap" data-lightbox="assets/jamaica.jpg" data-title="Jamaica Natural · 1 Litro" data-desc="Bebida sabor jamaica natural elaborada con flor seleccionada. Refrescante, ligera y perfecta para acompañar cualquier platillo.">
+            <img src="assets/jamaica.jpg" alt="Jamaica Natural El Mirador 1L" loading="lazy" />
+            <span class="product-badge badge-orange">1 Litro</span>
+            <button class="zoom-btn" aria-label="Ver imagen de Jamaica en grande">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">Flor Natural</div>
+            <h3>Jamaica Natural</h3>
+            <p>Color intenso y sabor inconfundible de flor de jamaica natural. Favorita en todo tipo de eventos.</p>
+            <div class="product-footer">
+              <a
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Jamaica%20Natural%20(1L).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-card"
+              >
+                Pedir Jamaica →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Limón con Chía -->
+        <article class="product-card tilt-card reveal delay-2" data-category="refrescante">
+          <div class="card-glow"></div>
+          <div class="product-img-wrap" data-lightbox="assets/limon-chia.jpg" data-title="Limón con Chía · 500 ml" data-desc="Con la frescura que solo Aguas El Mirador te puede dar. Toque cítrico vibrante combinado con semillas naturales de chía.">
+            <img src="assets/limon-chia.jpg" alt="Limón con Chía El Mirador 500ml" loading="lazy" />
+            <span class="product-badge badge-lime">500 ml</span>
+            <button class="zoom-btn" aria-label="Ver imagen de Limón con Chía en grande">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">Cítrico &amp; Ligero</div>
+            <h3>Limón con Chía</h3>
+            <p>Con la frescura que solo Aguas El Mirador te puede dar. Hidratante y práctica presentación individual.</p>
+            <div class="product-footer">
+              <a
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Lim%C3%B3n%20con%20Ch%C3%ADa%20(500ml).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-card"
+              >
+                Pedir Limón con Chía →
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Rompope -->
+        <article class="product-card tilt-card reveal delay-3" data-category="temporada">
+          <div class="card-glow"></div>
+          <div class="product-img-wrap" data-lightbox="assets/rompope.jpg" data-title="Rompope · Edición de Temporada" data-desc="El rompope que anuncia la temporada. Disfrútalo bien frío o al tiempo con ese sabor casero inigualable.">
+            <img src="assets/rompope.jpg" alt="Rompope El Mirador Temporada" loading="lazy" />
+            <span class="product-badge badge-gold">Temporada</span>
+            <button class="zoom-btn" aria-label="Ver imagen de Rompope en grande">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                <line x1="11" y1="8" x2="11" y2="14"></line>
+                <line x1="8" y1="11" x2="14" y2="11"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">Edición Especial</div>
+            <h3>Rompope</h3>
+            <p>El rompope que anuncia la temporada. Disfrútalo bien frío o al tiempo en tus celebraciones.</p>
+            <div class="product-footer">
+              <a
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20el%20Rompope%20de%20temporada.%20%C2%BFEst%C3%A1%20disponible%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-card"
+              >
+                Pedir Rompope →
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVEDAD: Armador Interactivo de Pedido en Vivo -->
+  <section class="section builder-section" id="armador" data-theme="builder">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Experiencia Interactiva</span>
+        <h2>Arma tu hielera y cotiza en 1 clic</h2>
+        <p>Elige para qué es tu pedido, suma tus sabores favoritos y mira cómo se llena tu selección en tiempo real.</p>
+      </div>
+
+      <div class="builder-box reveal">
+        <div class="builder-controls">
+          <div class="builder-step">
+            <span class="step-num">1</span>
+            <h4>¿Para qué necesitas tus aguas?</h4>
+          </div>
+          <div class="purpose-pills" id="purposePills">
+            <button class="purpose-btn active" data-purpose="un evento especial">🎉 Evento</button>
+            <button class="purpose-btn" data-purpose="surtir mi tienda/negocio">🏪 Tienda / Negocio</button>
+            <button class="purpose-btn" data-purpose="surtido general">🚚 Surtido General</button>
+          </div>
+
+          <div class="builder-step">
+            <span class="step-num">2</span>
+            <h4>Agrega las botellas que deseas</h4>
+          </div>
+
+          <div class="flavor-rows">
+            <div class="flavor-row" data-flavor="Horchata (1L)" data-color="#E7C89B">
+              <div class="flavor-info">
+                <span class="flavor-dot" style="background:#E7C89B"></span>
+                <div>
+                  <strong>Horchata</strong>
+                  <small>Botella 1 Litro</small>
+                </div>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn minus" aria-label="Restar Horchata">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" aria-label="Sumar Horchata">+</button>
+              </div>
+            </div>
+
+            <div class="flavor-row" data-flavor="Jamaica Natural (1L)" data-color="#9B1B30">
+              <div class="flavor-info">
+                <span class="flavor-dot" style="background:#9B1B30"></span>
+                <div>
+                  <strong>Jamaica Natural</strong>
+                  <small>Botella 1 Litro</small>
+                </div>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn minus" aria-label="Restar Jamaica">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" aria-label="Sumar Jamaica">+</button>
+              </div>
+            </div>
+
+            <div class="flavor-row" data-flavor="Limón con Chía (500ml)" data-color="#84CC16">
+              <div class="flavor-info">
+                <span class="flavor-dot" style="background:#84CC16"></span>
+                <div>
+                  <strong>Limón con Chía</strong>
+                  <small>Botella 500 ml</small>
+                </div>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn minus" aria-label="Restar Limón con Chía">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" aria-label="Sumar Limón con Chía">+</button>
+              </div>
+            </div>
+
+            <div class="flavor-row" data-flavor="Rompope (Temporada)" data-color="#F59E0B">
+              <div class="flavor-info">
+                <span class="flavor-dot" style="background:#F59E0B"></span>
+                <div>
+                  <strong>Rompope</strong>
+                  <small>Edición Temporada</small>
+                </div>
+              </div>
+              <div class="qty-control">
+                <button class="qty-btn minus" aria-label="Restar Rompope">−</button>
+                <span class="qty-val">0</span>
+                <button class="qty-btn plus" aria-label="Sumar Rompope">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visualizador líquido en vivo -->
+        <div class="builder-preview">
+          <div class="cooler-visual">
+            <div class="cooler-header">
+              <span>Tu Selección</span>
+              <strong id="totalBottles">0 botellas</strong>
+            </div>
+            <div class="cooler-tank" id="coolerTank">
+              <div class="cooler-empty" id="coolerEmpty">
+                <span>🧊</span>
+                <p>Agrega sabores para llenar tu hielera virtual</p>
+              </div>
+              <div class="cooler-layers" id="coolerLayers"></div>
+            </div>
+          </div>
+
+          <div class="builder-summary">
+            <p class="summary-preview" id="summaryText">
+              Selecciona al menos un sabor o envía una cotización rápida directa.
+            </p>
+            <a
+              id="builderWaBtn"
+              href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Quiero%20cotizar%20un%20pedido%20para%20un%20evento%20especial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-full magnetic"
+            >
+              Enviar mi Selección por WhatsApp →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Canales de Venta con Plantillas Rápidas de WhatsApp -->
+  <section class="section ventas-section" id="ventas" data-theme="ventas">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">Soluciones a tu Medida</span>
+        <h2>Cotización directa por canal</h2>
+        <p>¿Prefieres ir directo al grano? Elige tu canal y abre WhatsApp con la plantilla lista.</p>
+      </div>
+
+      <div class="channels-grid">
+        <div class="channel-card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="channel-icon icon-orange">🏪</div>
+          <h3>Para Tiendas y Negocios</h3>
+          <p>Precios especiales de mayoreo y surtido constante para abarrotes, restaurantes y cafeterías.</p>
+          <ul class="channel-list">
+            <li>Precios preferenciales de mayoreo</li>
+            <li>Envase atractivo listo para exhibición</li>
+            <li>Rutas de surtido confiables</li>
+          </ul>
+          <a
+            href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20surtir%20mi%20tienda%20o%20negocio%20con%20sus%20botellas%20de%20aguas%20frescas.%20%C2%BFMe%20podr%C3%ADan%20compartir%20precios%20de%20mayoreo%20y%20condiciones%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-full"
+          >
+            Cotizar para mi Tienda
+          </a>
+        </div>
+
+        <div class="channel-card featured tilt-card reveal delay-1">
+          <div class="card-glow"></div>
+          <div class="featured-ribbon">Más solicitado</div>
+          <div class="channel-icon icon-lime">🎉</div>
+          <h3>Para Eventos Especiales</h3>
+          <p>Ideal para bodas, XV años, cumpleaños, reuniones empresariales y celebraciones familiares.</p>
+          <ul class="channel-list">
+            <li>Paquetes personalizados por cantidad</li>
+            <li>Variedad de sabores para todos</li>
+            <li>Presentaciones prácticas de 500 ml y 1 L</li>
+          </ul>
+          <a
+            href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Quiero%20una%20cotizaci%C3%B3n%20de%20botellas%20de%20Aguas%20El%20Mirador%20para%20un%20evento.%20%C2%BFQu%C3%A9%20paquetes%20y%20sabores%20manejan%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-full"
+          >
+            Cotizar para Evento
+          </a>
+        </div>
+
+        <div class="channel-card tilt-card reveal delay-2">
+          <div class="card-glow"></div>
+          <div class="channel-icon icon-orange">🚚</div>
+          <h3>Surtido General</h3>
+          <p>Arma tu pedido mixto para casa u oficina y disfruta tus aguas frescas bien frías toda la semana.</p>
+          <ul class="channel-list">
+            <li>Combina los sabores que prefieras</li>
+            <li>Atención rápida directa por WhatsApp</li>
+            <li>Frescura garantizada en cada entrega</li>
+          </ul>
+          <a
+            href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido%20de%20surtido%20general%20de%20aguas%20frescas.%20%C2%BFMe%20pueden%20indicar%20sabores%20disponibles%20y%20precios%3F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-full"
+          >
+            Pedir Surtido General
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Beneficios y Certificaciones ISO (Bento Grid Moderno) -->
+  <section class="section beneficios-section" id="beneficios" data-theme="iso">
+    <div class="container">
+      <div class="bento-grid">
+        <div class="bento-card bento-hero reveal">
+          <span class="section-eyebrow light">Respaldo y Confianza</span>
+          <h2>Calidad respaldada por certificaciones ISO</h2>
+          <p>
+            Operamos bajo estrictos procesos de gestión de calidad e inocuidad alimentaria para garantizar que cada botella llegue fresca, segura y deliciosa a tus manos.
+          </p>
+          <div class="iso-badges">
+            <div class="iso-pill">
+              <span class="iso-code">ISO 9001</span>
+              <span class="iso-label">Gestión de Calidad</span>
+            </div>
+            <div class="iso-pill">
+              <span class="iso-code">ISO 22000</span>
+              <span class="iso-label">Inocuidad Alimentaria</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card bento-lime reveal delay-1">
+          <div class="bento-num"><span class="counter" data-target="100">0</span>%</div>
+          <h4>Agua Purificada</h4>
+          <p>Pureza certificada que resalta el sabor real de cada ingrediente.</p>
+        </div>
+
+        <div class="bento-card reveal delay-2">
+          <div class="benefit-icon">🛡️</div>
+          <h4>Sellado Higiénico</h4>
+          <p>Botellas con sello de garantía que conservan aroma y frescura intactos.</p>
+        </div>
+
+        <div class="bento-card reveal delay-1">
+          <div class="benefit-icon">🍋</div>
+          <h4>Ingredientes Reales</h4>
+          <p>Flor de jamaica, canela, limón y chía seleccionados cuidadosamente.</p>
+        </div>
+
+        <div class="bento-card bento-orange reveal delay-2">
+          <div class="benefit-icon">⚡</div>
+          <h4>Entrega Confiable</h4>
+          <p>Atención rápida y puntual para negocios, tiendas y eventos especiales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Instagram -->
+  <section class="section insta-section">
+    <div class="container">
+      <div class="insta-card reveal">
+        <div class="insta-content">
+          <span class="insta-tag">@aguasfrescas.elmirador</span>
+          <h2>¡Síguenos en Instagram!</h2>
+          <p>Descubre nuevos sabores de temporada, promociones exclusivas y cómo refrescamos eventos y negocios todos los días.</p>
+          <a
+            href="https://www.instagram.com/aguasfrescas.elmirador"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-light btn-lg magnetic"
+          >
+            Visitar nuestro Instagram →
+          </a>
+        </div>
+        <div class="insta-logo-wrap">
+          <img src="assets/logo.jpg" alt="Aguas Frescas El Mirador Instagram" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contacto -->
+  <footer class="footer" id="contacto">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/logo.jpg" alt="Logo Aguas Frescas El Mirador" class="brand-logo" />
+          <div class="brand-text">
+            <span class="brand-name">El Mirador</span>
+            <span class="brand-sub">Aguas Frescas</span>
+          </div>
+        </div>
+        <p>Refrescando momentos con sabor tradicional y calidad certificada. Pedidos para tiendas, eventos y surtido general.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Catálogo de Sabores</a></li>
+          <li><a href="#armador">Arma tu Pedido</a></li>
+          <li><a href="#ventas">Tiendas y Eventos</a></li>
+          <li><a href="#beneficios">Calidad ISO</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto Directo</h4>
+        <ul class="contact-list">
+          <li>
+            <strong>WhatsApp:</strong>
+            <a href="https://wa.me/526741065761" target="_blank" rel="noopener noreferrer">674 106 5761</a>
+          </li>
+          <li>
+            <strong>Correo:</strong>
+            <a href="mailto:aguasmirador@outlook.com">aguasmirador@outlook.com</a>
+          </li>
+          <li>
+            <strong>Instagram:</strong>
+            <a href="https://www.instagram.com/aguasfrescas.elmirador" target="_blank" rel="noopener noreferrer">@aguasfrescas.elmirador</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 Aguas Frescas El Mirador. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <a
+    href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Vengo%20de%20su%20p%C3%A1gina%20web%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chatear por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.906-.125-.453-.141-1.031-.344-1.766-.656-3.094-1.344-5.109-4.469-5.266-4.672-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.641.891 2.172.969 2.328.078.156.125.344.016.547-.109.203-.156.344-.312.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.219 1.094 2.25 1.438 2.563 1.594.312.156.5.125.688-.078.188-.203.781-.922.984-1.234.203-.312.422-.266.703-.156.281.109 1.797.844 2.109 1 .312.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+    <span class="wa-tooltip">¡Pide por WhatsApp!</span>
+  </a>
+
+  <!-- Lightbox Modal para imágenes -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar vista previa">&times;</button>
+      <img src="" alt="" id="lightboxImg" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
