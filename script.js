@@ -208,10 +208,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Armador Interactivo de Hielera -> Botellitas reales en vivo + WhatsApp dinámico
+  // 7. Armador Interactivo de Hielera -> Selección 1L / ½L en vivo + Modal de Hielera Completa
   let selectedPurpose = 'un evento especial';
   const quantities = {};
-  const bottleSequence = []; // Mantiene el orden real en que el usuario acomoda sus botellitas
+  const bottleSequence = []; // Orden exacto en que se agregan las botellas (1L y 500ml)
   const purposeBtns = document.querySelectorAll('.purpose-btn');
   const flavorRows = document.querySelectorAll('.flavor-row');
   const totalBottlesEl = document.getElementById('totalBottles');
@@ -219,8 +219,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const coolerLayers = document.getElementById('coolerLayers');
   const coolerChips = document.getElementById('coolerChips');
   const coolerClearBtn = document.getElementById('coolerClearBtn');
+  const coolerViewAllBtn = document.getElementById('coolerViewAllBtn');
   const summaryText = document.getElementById('summaryText');
   const builderWaBtn = document.getElementById('builderWaBtn');
+
+  // Elementos del Modal de Hielera Completa
+  const coolerModal = document.getElementById('coolerModal');
+  const coolerModalBackdrop = document.getElementById('coolerModalBackdrop');
+  const coolerModalClose = document.getElementById('coolerModalClose');
+  const coolerModalKeepBtn = document.getElementById('coolerModalKeepBtn');
+  const coolerModalStage = document.getElementById('coolerModalStage');
+  const coolerModalControls = document.getElementById('coolerModalControls');
+  const coolerModalSubtitle = document.getElementById('coolerModalSubtitle');
+  const coolerModalWaBtn = document.getElementById('coolerModalWaBtn');
+
+  const formatUnitLabel = (unit) => (unit === '500ml' ? '½ Litro (500 ml)' : '1 Litro');
+  const shortUnitLabel = (unit) => (unit === '500ml' ? '½L' : '1L');
 
   const flavorMetaMap = {};
   flavorRows.forEach((r) => {
@@ -235,19 +249,131 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const syncRowDisplays = () => {
     flavorRows.forEach((row) => {
-      const activeKey = row.dataset.flavor;
-      row.querySelector('.qty-val').textContent = quantities[activeKey] || 0;
+      const base = row.dataset.baseFlavor;
+      row.querySelectorAll('.size-qty-box').forEach((box) => {
+        const unit = box.dataset.unit;
+        const key = `${base} (${unit})`;
+        const count = quantities[key] || 0;
+        box.querySelector('.qty-val').textContent = count;
+        box.classList.toggle('has-qty', count > 0);
+      });
     });
   };
+
+  const createBottleNode = (itemKey, extraClass = '') => {
+    const baseName = itemKey.replace(/\s*\([^)]+\)$/, '');
+    const sizeMatch = itemKey.match(/\(([^)]+)\)/);
+    const unit = sizeMatch ? sizeMatch[1] : '1L';
+    const meta = flavorMetaMap[baseName] || {};
+    const imgSrc = unit === '500ml' ? meta.img500ml : meta.img1L;
+
+    const bottleEl = document.createElement('div');
+    bottleEl.className = `cooler-bottle-item ${unit === '500ml' ? 'is-500ml' : 'is-1l'}${extraClass ? ` ${extraClass}` : ''}`;
+    bottleEl.title = `${baseName} · ${formatUnitLabel(unit)} (Clic para quitar 1)`;
+
+    const img = document.createElement('img');
+    img.src = imgSrc;
+    img.alt = `${baseName} ${unit}`;
+
+    const tag = document.createElement('span');
+    tag.className = 'cooler-bottle-size-tag';
+    tag.textContent = shortUnitLabel(unit);
+
+    bottleEl.appendChild(img);
+    bottleEl.appendChild(tag);
+
+    bottleEl.addEventListener('click', () => {
+      removeOneBottle(itemKey);
+    });
+
+    return bottleEl;
+  };
+
+  const addOneBottle = (key) => {
+    quantities[key] = (quantities[key] || 0) + 1;
+    bottleSequence.push(key);
+    syncRowDisplays();
+    updateBuilder(true);
+  };
+
+  const removeOneBottle = (key) => {
+    if ((quantities[key] || 0) > 0) {
+      quantities[key] -= 1;
+      const removeIdx = bottleSequence.lastIndexOf(key);
+      if (removeIdx !== -1) bottleSequence.splice(removeIdx, 1);
+      syncRowDisplays();
+      updateBuilder(false);
+    }
+  };
+
+  const renderCoolerModal = () => {
+    if (!coolerModal || !coolerModal.classList.contains('open')) return;
+
+    const entries = Object.entries(quantities).filter(([, qty]) => qty > 0);
+    const total = entries.reduce((acc, [, qty]) => acc + qty, 0);
+
+    if (total === 0) {
+      closeCoolerModal();
+      return;
+    }
+
+    coolerModalSubtitle.textContent = `Pedido para ${selectedPurpose} · ${total} ${total === 1 ? 'botella seleccionada' : 'botellas seleccionadas'}`;
+    coolerModalWaBtn.href = builderWaBtn.href;
+
+    coolerModalControls.innerHTML = '';
+    entries.forEach(([key, qty]) => {
+      const baseName = key.replace(/\s*\([^)]+\)$/, '');
+      const sizeMatch = key.match(/\(([^)]+)\)/);
+      const unit = sizeMatch ? sizeMatch[1] : '1L';
+      const meta = flavorMetaMap[baseName] || {};
+
+      const pill = document.createElement('div');
+      pill.className = 'modal-flavor-pill';
+      pill.innerHTML = `
+        <span class="cooler-chip-dot" style="background:${meta.color || '#F78E1E'}"></span>
+        <span>${baseName.split(' ')[0]} · ${shortUnitLabel(unit)}</span>
+        <button type="button" class="modal-pill-btn minus" aria-label="Quitar 1">−</button>
+        <strong>${qty}</strong>
+        <button type="button" class="modal-pill-btn plus" aria-label="Agregar 1">+</button>
+      `;
+      pill.querySelector('.minus').addEventListener('click', () => removeOneBottle(key));
+      pill.querySelector('.plus').addEventListener('click', () => addOneBottle(key));
+      coolerModalControls.appendChild(pill);
+    });
+
+    coolerModalStage.innerHTML = '';
+    bottleSequence.forEach((itemKey) => {
+      coolerModalStage.appendChild(createBottleNode(itemKey));
+    });
+  };
+
+  const openCoolerModal = () => {
+    if (!coolerModal) return;
+    coolerModal.classList.add('open');
+    coolerModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    renderCoolerModal();
+  };
+
+  const closeCoolerModal = () => {
+    if (!coolerModal) return;
+    coolerModal.classList.remove('open');
+    coolerModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  if (coolerViewAllBtn) coolerViewAllBtn.addEventListener('click', openCoolerModal);
+  if (coolerModalClose) coolerModalClose.addEventListener('click', closeCoolerModal);
+  if (coolerModalBackdrop) coolerModalBackdrop.addEventListener('click', closeCoolerModal);
+  if (coolerModalKeepBtn) coolerModalKeepBtn.addEventListener('click', closeCoolerModal);
 
   const updateBuilder = (animateLast = false) => {
     const entries = Object.entries(quantities).filter(([, qty]) => qty > 0);
     const total = entries.reduce((acc, [, qty]) => acc + qty, 0);
     totalBottlesEl.textContent = `${total} ${total === 1 ? 'botella' : 'botellas'}`;
 
-    if (coolerClearBtn) {
-      coolerClearBtn.hidden = total === 0;
-    }
+    if (coolerClearBtn) coolerClearBtn.hidden = total === 0;
+    if (coolerViewAllBtn) coolerViewAllBtn.hidden = total === 0;
 
     coolerLayers.innerHTML = '';
     if (coolerChips) coolerChips.innerHTML = '';
@@ -255,68 +381,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (total === 0) {
       coolerEmpty.style.display = 'flex';
       if (coolerChips) coolerChips.hidden = true;
-      summaryText.textContent = `Cotización rápida para ${selectedPurpose}. Agrega botellas de 1 L o 500 ml para personalizar tu mensaje.`;
+      summaryText.textContent = `Cotización rápida para ${selectedPurpose}. Agrega botellas de 1 Litro o ½ Litro (500 ml) para armar tu pedido.`;
       const msg = `¡Hola Aguas Frescas El Mirador! Quiero una cotización de botellas de Aguas El Mirador para ${selectedPurpose}.`;
       builderWaBtn.href = `https://wa.me/526741065761?text=${encodeURIComponent(msg)}`;
+      renderCoolerModal();
       return;
     }
 
     coolerEmpty.style.display = 'none';
 
-    // Ajustar escala de las botellitas según cantidad total para que luzcan siempre proporcionadas
     coolerLayers.classList.remove('density-lg', 'density-md', 'density-sm');
     if (total <= 7) {
       coolerLayers.classList.add('density-lg');
-    } else if (total <= 16) {
+    } else if (total <= 15) {
       coolerLayers.classList.add('density-md');
     } else {
       coolerLayers.classList.add('density-sm');
     }
 
-    const MAX_VISIBLE_BOTTLES = 24;
-    const visibleItems = bottleSequence.slice(0, MAX_VISIBLE_BOTTLES);
+    const MAX_VISIBLE_BOTTLES = 22;
+    const hasOverflow = bottleSequence.length > MAX_VISIBLE_BOTTLES;
+    const visibleLimit = hasOverflow ? MAX_VISIBLE_BOTTLES - 1 : MAX_VISIBLE_BOTTLES;
+    const visibleItems = bottleSequence.slice(0, visibleLimit);
 
     visibleItems.forEach((itemKey, idx) => {
-      const baseName = itemKey.replace(/\s*\([^)]+\)$/, '');
-      const sizeMatch = itemKey.match(/\(([^)]+)\)/);
-      const sizeStr = sizeMatch ? sizeMatch[1] : '1L';
-      const meta = flavorMetaMap[baseName] || {};
-      const imgSrc = sizeStr === '500ml' ? meta.img500ml : meta.img1L;
-
-      const bottleEl = document.createElement('div');
-      const isLastAdded = animateLast && idx === visibleItems.length - 1 && bottleSequence.length <= MAX_VISIBLE_BOTTLES;
-      bottleEl.className = `cooler-bottle-item ${sizeStr === '500ml' ? 'is-500ml' : 'is-1l'}${isLastAdded ? ' pop-in' : ''}`;
-      bottleEl.title = `${baseName} (${sizeStr}) · Clic para quitar 1`;
-
-      const img = document.createElement('img');
-      img.src = imgSrc;
-      img.alt = `${baseName} ${sizeStr}`;
-
-      const tag = document.createElement('span');
-      tag.className = 'cooler-bottle-size-tag';
-      tag.textContent = sizeStr === '500ml' ? '500' : '1L';
-
-      bottleEl.appendChild(img);
-      bottleEl.appendChild(tag);
-
-      bottleEl.addEventListener('click', () => {
-        if ((quantities[itemKey] || 0) > 0) {
-          quantities[itemKey] -= 1;
-          const removeIdx = bottleSequence.lastIndexOf(itemKey);
-          if (removeIdx !== -1) bottleSequence.splice(removeIdx, 1);
-          syncRowDisplays();
-          updateBuilder(false);
-        }
-      });
-
-      coolerLayers.appendChild(bottleEl);
+      const isLastAdded = animateLast && !hasOverflow && idx === visibleItems.length - 1;
+      coolerLayers.appendChild(createBottleNode(itemKey, isLastAdded ? 'pop-in' : ''));
     });
 
-    if (bottleSequence.length > MAX_VISIBLE_BOTTLES) {
-      const moreBadge = document.createElement('div');
-      moreBadge.className = 'cooler-more-badge';
-      moreBadge.textContent = `+${bottleSequence.length - MAX_VISIBLE_BOTTLES} más`;
-      coolerLayers.appendChild(moreBadge);
+    if (hasOverflow) {
+      const remaining = bottleSequence.length - visibleLimit;
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'cooler-more-btn';
+      moreBtn.innerHTML = `🧊 +${remaining} · Ver toda la hielera`;
+      moreBtn.addEventListener('click', openCoolerModal);
+      coolerLayers.appendChild(moreBtn);
     }
 
     const listParts = [];
@@ -325,22 +425,24 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(([flavorKey, qty]) => {
       const baseName = flavorKey.replace(/\s*\([^)]+\)$/, '');
       const sizeMatch = flavorKey.match(/\(([^)]+)\)/);
-      const shortSize = sizeMatch ? sizeMatch[1] : '';
+      const unit = sizeMatch ? sizeMatch[1] : '1L';
       const meta = flavorMetaMap[baseName] || {};
 
       if (coolerChips) {
         const chip = document.createElement('span');
         chip.className = 'cooler-chip';
-        chip.innerHTML = `<span class="cooler-chip-dot" style="background:${meta.color || '#F78E1E'}"></span>${qty}× ${baseName.split(' ')[0]} ${shortSize}`;
+        chip.innerHTML = `<span class="cooler-chip-dot" style="background:${meta.color || '#F78E1E'}"></span>${qty}× ${baseName.split(' ')[0]} ${shortUnitLabel(unit)}`;
         coolerChips.appendChild(chip);
       }
 
-      listParts.push(`${qty} de ${flavorKey}`);
+      listParts.push(`${qty} de ${baseName} (${formatUnitLabel(unit)})`);
     });
 
     summaryText.textContent = `Tu pedido para ${selectedPurpose}: ${listParts.join(', ')}.`;
     const msg = `¡Hola Aguas Frescas El Mirador! Quiero cotizar un pedido para ${selectedPurpose} con: ${listParts.join(', ')} (Total: ${total} botellas).`;
     builderWaBtn.href = `https://wa.me/526741065761?text=${encodeURIComponent(msg)}`;
+
+    renderCoolerModal();
   };
 
   if (coolerClearBtn) {
@@ -363,47 +465,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   flavorRows.forEach((row) => {
     const baseFlavor = row.dataset.baseFlavor;
-    const valEl = row.querySelector('.qty-val');
     const thumbImg = row.querySelector('.flavor-thumb');
-    let activeSize = '1L';
-
-    const getKey = () => `${baseFlavor} (${activeSize})`;
     quantities[`${baseFlavor} (1L)`] = 0;
     quantities[`${baseFlavor} (500ml)`] = 0;
 
-    row.querySelectorAll('.b-size').forEach((sBtn) => {
-      sBtn.addEventListener('click', () => {
-        row.querySelectorAll('.b-size').forEach((b) => b.classList.remove('active'));
-        sBtn.classList.add('active');
-        activeSize = sBtn.dataset.bsize;
-        row.dataset.flavor = getKey();
-        valEl.textContent = quantities[getKey()] || 0;
+    row.querySelectorAll('.size-qty-box').forEach((box) => {
+      const unit = box.dataset.unit;
+      const key = `${baseFlavor} (${unit})`;
+
+      box.querySelector('.plus').addEventListener('click', () => {
         if (thumbImg) {
-          thumbImg.src = activeSize === '500ml'
+          thumbImg.src = unit === '500ml'
             ? row.getAttribute('data-img-500ml')
             : row.getAttribute('data-img-1l');
-          thumbImg.style.transform = activeSize === '500ml' ? 'scale(0.84)' : 'scale(1)';
+          thumbImg.style.transform = unit === '500ml' ? 'scale(0.84)' : 'scale(1)';
         }
+        addOneBottle(key);
       });
-    });
 
-    row.querySelector('.plus').addEventListener('click', () => {
-      const key = getKey();
-      quantities[key] = (quantities[key] || 0) + 1;
-      bottleSequence.push(key);
-      valEl.textContent = quantities[key];
-      updateBuilder(true);
-    });
-
-    row.querySelector('.minus').addEventListener('click', () => {
-      const key = getKey();
-      if ((quantities[key] || 0) > 0) {
-        quantities[key] -= 1;
-        const removeIdx = bottleSequence.lastIndexOf(key);
-        if (removeIdx !== -1) bottleSequence.splice(removeIdx, 1);
-        valEl.textContent = quantities[key];
-        updateBuilder(false);
-      }
+      box.querySelector('.minus').addEventListener('click', () => {
+        removeOneBottle(key);
+      });
     });
   });
 
@@ -438,6 +520,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
   document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    if (e.key === 'Escape') {
+      if (lightbox.classList.contains('open')) closeLightbox();
+      if (coolerModal && coolerModal.classList.contains('open')) closeCoolerModal();
+    }
   });
 });

@@ -922,16 +922,19 @@ section, header, footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
+  gap: 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: #FFFDF9;
+  flex-wrap: wrap;
 }
 
 .flavor-info {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  min-width: 175px;
 }
 
 .flavor-thumb-wrap {
@@ -962,46 +965,64 @@ section, header, footer {
   transition: transform 0.2s ease;
 }
 
-.flavor-info strong { display: block; font-size: 0.98rem; margin-bottom: 4px; }
+.flavor-info strong { display: block; font-size: 0.98rem; line-height: 1.2; }
+.flavor-sub { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-.builder-size-pills {
-  display: inline-flex;
+.dual-qty-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size-qty-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 5px;
+  padding: 6px 10px 8px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  min-width: 118px;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.b-size {
-  border: 1px solid var(--border);
-  background: #fff;
-  color: var(--muted);
-  font-family: 'Outfit', sans-serif;
-  font-weight: 700;
-  font-size: 0.72rem;
-  padding: 2px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.b-size.active {
-  background: var(--orange);
+.size-qty-box.has-qty {
   border-color: var(--orange);
-  color: #fff;
+  background: #FFF9F2;
+  box-shadow: 0 4px 12px rgba(247, 142, 30, 0.1);
+}
+
+.unit-label {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.74rem;
+  color: var(--dark);
+  letter-spacing: 0.02em;
+}
+
+.unit-label small {
+  font-weight: 600;
+  font-size: 0.66rem;
+  color: var(--muted);
 }
 
 .qty-control {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .qty-btn {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background: #fff;
-  font-size: 1.15rem;
+  font-size: 1.02rem;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -1013,11 +1034,11 @@ section, header, footer {
 }
 
 .qty-val {
-  min-width: 24px;
+  min-width: 20px;
   text-align: center;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
 }
 
 /* Visualizador Hielera con Botellitas Reales */
@@ -1051,6 +1072,30 @@ section, header, footer {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+.cooler-view-btn {
+  background: rgba(149, 214, 58, 0.16);
+  border: 1px solid rgba(149, 214, 58, 0.45);
+  color: var(--lime-bright);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cooler-view-btn:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: #fff;
+}
+
+.cooler-view-btn[hidden],
+.cooler-clear-btn[hidden] {
+  display: none;
 }
 
 .cooler-clear-btn {
@@ -1193,16 +1238,201 @@ section, header, footer {
   }
 }
 
-.cooler-more-badge {
+.cooler-more-btn {
   align-self: center;
-  background: var(--orange);
+  border: none;
+  background: linear-gradient(135deg, var(--orange) 0%, #FF6B00 100%);
   color: #fff;
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
-  font-size: 0.78rem;
-  padding: 6px 12px;
+  font-size: 0.76rem;
+  padding: 8px 13px;
   border-radius: 999px;
-  box-shadow: 0 4px 12px rgba(247, 142, 30, 0.35);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(247, 142, 30, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cooler-more-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 22px rgba(247, 142, 30, 0.52);
+}
+
+/* Modal de Hielera Completa */
+.cooler-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.cooler-modal.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cooler-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 16, 14, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+.cooler-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(860px, 100%);
+  max-height: 88vh;
+  background: #181512;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.94) translateY(10px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cooler-modal.open .cooler-modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.cooler-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 26px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cooler-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cooler-modal-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.cooler-modal-header h3 {
+  color: #fff;
+  font-size: 1.38rem;
+  margin-bottom: 3px;
+}
+
+.cooler-modal-header p {
+  font-size: 0.86rem;
+  color: #A8A29E;
+}
+
+.cooler-modal-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cooler-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.cooler-modal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 26px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-flavor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #F5F5F4;
+}
+
+.modal-pill-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  transition: background 0.18s ease;
+}
+
+.modal-pill-btn:hover {
+  background: var(--orange);
+}
+
+.cooler-modal-body {
+  padding: 20px 26px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.cooler-modal-stage {
+  min-height: 260px;
+  border-radius: 18px;
+  padding: 24px 18px 20px;
+  background: radial-gradient(circle at 50% 25%, #FFFFFF 0%, #F2F8FD 60%, #DCEAF7 100%);
+  box-shadow: inset 0 -22px 32px rgba(176, 208, 238, 0.5), inset 0 4px 14px rgba(24, 21, 18, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px 12px;
+}
+
+.cooler-modal-stage .cooler-bottle-item.is-1l img {
+  height: 112px;
+}
+
+.cooler-modal-stage .cooler-bottle-item.is-500ml img {
+  height: 84px;
+}
+
+.cooler-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 26px 20px;
+  background: #FFFDF9;
+  color: var(--dark);
 }
 
 .cooler-chips {
@@ -1675,6 +1905,9 @@ section, header, footer {
   .product-grid, .bento-grid, .footer-grid { grid-template-columns: 1fr; }
   .bento-hero { grid-column: span 1; }
   .builder-box { padding: 22px; }
+  .dual-qty-group { width: 100%; }
+  .size-qty-box { flex: 1; }
+  .cooler-modal-header, .cooler-modal-controls, .cooler-modal-body, .cooler-modal-footer { padding-left: 18px; padding-right: 18px; }
   .insta-card { flex-direction: column; text-align: center; padding: 36px 24px; }
   .main-card { height: 370px; padding: 34px 12px 48px; }
   .side-card { height: 176px; padding: 22px 8px 34px; }

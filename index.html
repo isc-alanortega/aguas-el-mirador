@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Canvas de burbujas reactivas a la velocidad del scroll -->
@@ -407,14 +407,13 @@
 
           <div class="builder-step">
             <span class="step-num">2</span>
-            <h4>Agrega las botellas que deseas</h4>
+            <h4>Elige botellas de 1 Litro o ½ Litro (500 ml)</h4>
           </div>
 
           <div class="flavor-rows">
             <div
               class="flavor-row"
               data-base-flavor="Horchata"
-              data-flavor="Horchata (1L)"
               data-color="#D9A05B"
               data-img-1l="assets/productos/mini-horchata-1l.webp"
               data-img-500ml="assets/productos/mini-horchata-500ml.webp"
@@ -425,23 +424,32 @@
                 </div>
                 <div>
                   <strong>Horchata</strong>
-                  <div class="builder-size-pills">
-                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
-                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
-                  </div>
+                  <small class="flavor-sub">Tradicional con canela</small>
                 </div>
               </div>
-              <div class="qty-control">
-                <button class="qty-btn minus" aria-label="Restar Horchata">−</button>
-                <span class="qty-val">0</span>
-                <button class="qty-btn plus" aria-label="Sumar Horchata">+</button>
+              <div class="dual-qty-group">
+                <div class="size-qty-box" data-unit="1L">
+                  <span class="unit-label">1 Litro</span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Horchata 1 Litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Horchata 1 Litro">+</button>
+                  </div>
+                </div>
+                <div class="size-qty-box" data-unit="500ml">
+                  <span class="unit-label">½ Litro <small>500ml</small></span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Horchata medio litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Horchata medio litro">+</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div
               class="flavor-row"
               data-base-flavor="Jamaica Natural"
-              data-flavor="Jamaica Natural (1L)"
               data-color="#9E1B32"
               data-img-1l="assets/productos/mini-jamaica-1l.webp"
               data-img-500ml="assets/productos/mini-jamaica-500ml.webp"
@@ -452,23 +460,32 @@
                 </div>
                 <div>
                   <strong>Jamaica Natural</strong>
-                  <div class="builder-size-pills">
-                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
-                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
-                  </div>
+                  <small class="flavor-sub">Infusión de flor natural</small>
                 </div>
               </div>
-              <div class="qty-control">
-                <button class="qty-btn minus" aria-label="Restar Jamaica">−</button>
-                <span class="qty-val">0</span>
-                <button class="qty-btn plus" aria-label="Sumar Jamaica">+</button>
+              <div class="dual-qty-group">
+                <div class="size-qty-box" data-unit="1L">
+                  <span class="unit-label">1 Litro</span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Jamaica 1 Litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Jamaica 1 Litro">+</button>
+                  </div>
+                </div>
+                <div class="size-qty-box" data-unit="500ml">
+                  <span class="unit-label">½ Litro <small>500ml</small></span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Jamaica medio litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Jamaica medio litro">+</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div
               class="flavor-row"
               data-base-flavor="Limón con Chía"
-              data-flavor="Limón con Chía (1L)"
               data-color="#76B82A"
               data-img-1l="assets/productos/mini-limon-chia-1l.webp"
               data-img-500ml="assets/productos/mini-limon-chia-500ml.webp"
@@ -479,23 +496,32 @@
                 </div>
                 <div>
                   <strong>Limón con Chía</strong>
-                  <div class="builder-size-pills">
-                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
-                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
-                  </div>
+                  <small class="flavor-sub">Cítrica con chía real</small>
                 </div>
               </div>
-              <div class="qty-control">
-                <button class="qty-btn minus" aria-label="Restar Limón con Chía">−</button>
-                <span class="qty-val">0</span>
-                <button class="qty-btn plus" aria-label="Sumar Limón con Chía">+</button>
+              <div class="dual-qty-group">
+                <div class="size-qty-box" data-unit="1L">
+                  <span class="unit-label">1 Litro</span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Limón con Chía 1 Litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Limón con Chía 1 Litro">+</button>
+                  </div>
+                </div>
+                <div class="size-qty-box" data-unit="500ml">
+                  <span class="unit-label">½ Litro <small>500ml</small></span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Limón con Chía medio litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Limón con Chía medio litro">+</button>
+                  </div>
+                </div>
               </div>
             </div>
 
             <div
               class="flavor-row"
               data-base-flavor="Rompope"
-              data-flavor="Rompope (1L)"
               data-color="#EAB308"
               data-img-1l="assets/productos/mini-rompope.webp"
               data-img-500ml="assets/productos/mini-rompope.webp"
@@ -506,16 +532,26 @@
                 </div>
                 <div>
                   <strong>Rompope</strong>
-                  <div class="builder-size-pills">
-                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
-                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
-                  </div>
+                  <small class="flavor-sub">Edición de temporada</small>
                 </div>
               </div>
-              <div class="qty-control">
-                <button class="qty-btn minus" aria-label="Restar Rompope">−</button>
-                <span class="qty-val">0</span>
-                <button class="qty-btn plus" aria-label="Sumar Rompope">+</button>
+              <div class="dual-qty-group">
+                <div class="size-qty-box" data-unit="1L">
+                  <span class="unit-label">1 Litro</span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Rompope 1 Litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Rompope 1 Litro">+</button>
+                  </div>
+                </div>
+                <div class="size-qty-box" data-unit="500ml">
+                  <span class="unit-label">½ Litro <small>500ml</small></span>
+                  <div class="qty-control">
+                    <button type="button" class="qty-btn minus" aria-label="Restar Rompope medio litro">−</button>
+                    <span class="qty-val">0</span>
+                    <button type="button" class="qty-btn plus" aria-label="Sumar Rompope medio litro">+</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -527,6 +563,7 @@
             <div class="cooler-header">
               <span>Tu Selección</span>
               <div class="cooler-header-right">
+                <button type="button" class="cooler-view-btn" id="coolerViewAllBtn" hidden>🧊 Ver hielera</button>
                 <button type="button" class="cooler-clear-btn" id="coolerClearBtn" hidden>Vaciar</button>
                 <strong id="totalBottles">0 botellas</strong>
               </div>
@@ -534,7 +571,7 @@
             <div class="cooler-tank" id="coolerTank">
               <div class="cooler-empty" id="coolerEmpty">
                 <span>🧊</span>
-                <p>Agrega sabores con el botón <strong>+</strong> para ir acomodando tus botellitas aquí</p>
+                <p>Agrega botellas de <strong>1 Litro</strong> o <strong>½ Litro</strong> para ir armando tu hielera</p>
               </div>
               <div class="cooler-bottles-stage" id="coolerLayers"></div>
             </div>
@@ -776,6 +813,42 @@
     <span class="wa-tooltip">¡Pide por WhatsApp!</span>
   </a>
 
+  <!-- Modal Interactivo de Hielera Completa -->
+  <div class="cooler-modal" id="coolerModal" aria-hidden="true" role="dialog" aria-labelledby="coolerModalTitle">
+    <div class="cooler-modal-backdrop" id="coolerModalBackdrop"></div>
+    <div class="cooler-modal-dialog">
+      <div class="cooler-modal-header">
+        <div class="cooler-modal-title-wrap">
+          <span class="cooler-modal-icon">🧊</span>
+          <div>
+            <h3 id="coolerModalTitle">Tu Hielera Completa</h3>
+            <p id="coolerModalSubtitle">Revisa o ajusta tus botellas de 1 Litro y ½ Litro</p>
+          </div>
+        </div>
+        <button type="button" class="cooler-modal-close" id="coolerModalClose" aria-label="Cerrar hielera">&times;</button>
+      </div>
+
+      <div class="cooler-modal-controls" id="coolerModalControls"></div>
+
+      <div class="cooler-modal-body">
+        <div class="cooler-modal-stage" id="coolerModalStage"></div>
+      </div>
+
+      <div class="cooler-modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" id="coolerModalKeepBtn">← Seguir armando</button>
+        <a
+          id="coolerModalWaBtn"
+          href="https://wa.me/526741065761"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Enviar esta Hielera por WhatsApp →
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal para imágenes -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog">
     <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
@@ -789,6 +862,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
