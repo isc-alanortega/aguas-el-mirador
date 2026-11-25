@@ -139,59 +139,203 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 6. Filtros del catálogo
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  // 6. Selector de presentación por tarjeta + Filtros del catálogo
   const productCards = document.querySelectorAll('.product-card');
+
+  const applyCardSize = (card, targetSize) => {
+    const pill = card.querySelector(`.size-pill[data-size="${targetSize}"]`);
+    if (!pill) return;
+
+    card.querySelectorAll('.size-pill').forEach((p) => p.classList.remove('active'));
+    pill.classList.add('active');
+
+    const imgEl = card.querySelector('.product-bottle-img');
+    const wrapEl = card.querySelector('.product-img-wrap');
+    const badgeEl = card.querySelector('.product-badge');
+    const ctaBtn = card.querySelector('.btn-card');
+    const productName = card.dataset.productName || card.querySelector('h3').textContent;
+    const newSrc = pill.dataset.img;
+    const sizeLabel = pill.dataset.label;
+
+    if (imgEl && imgEl.getAttribute('src') !== newSrc) {
+      imgEl.classList.add('switching');
+      setTimeout(() => {
+        imgEl.src = newSrc;
+        imgEl.onload = () => imgEl.classList.remove('switching');
+        setTimeout(() => imgEl.classList.remove('switching'), 120);
+      }, 130);
+    }
+
+    if (badgeEl && pill.dataset.badge) {
+      badgeEl.textContent = pill.dataset.badge;
+    }
+
+    if (wrapEl) {
+      wrapEl.dataset.lightbox = newSrc;
+      const baseTitle = card.querySelector('h3').textContent;
+      wrapEl.dataset.title = `${baseTitle} · ${sizeLabel}`;
+    }
+
+    if (ctaBtn) {
+      const msg = `¡Hola Aguas Frescas El Mirador! Me interesa pedir ${productName} (${sizeLabel}). ¿Me pueden dar información?`;
+      ctaBtn.href = `https://wa.me/526741065761?text=${encodeURIComponent(msg)}`;
+    }
+  };
+
+  productCards.forEach((card) => {
+    card.querySelectorAll('.size-pill').forEach((pill) => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        applyCardSize(card, pill.dataset.size);
+      });
+    });
+  });
+
+  const filterBtns = document.querySelectorAll('.filter-btn');
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       const filter = btn.dataset.filter;
+      const viewSize = btn.dataset.viewSize;
+
       productCards.forEach((card) => {
         card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        if (viewSize) {
+          applyCardSize(card, viewSize);
+        }
       });
     });
   });
 
-  // 7. Armador Interactivo de Hielera -> WhatsApp dinámico
+  // 7. Armador Interactivo de Hielera -> Botellitas reales en vivo + WhatsApp dinámico
   let selectedPurpose = 'un evento especial';
   const quantities = {};
+  const bottleSequence = []; // Mantiene el orden real en que el usuario acomoda sus botellitas
   const purposeBtns = document.querySelectorAll('.purpose-btn');
   const flavorRows = document.querySelectorAll('.flavor-row');
   const totalBottlesEl = document.getElementById('totalBottles');
   const coolerEmpty = document.getElementById('coolerEmpty');
   const coolerLayers = document.getElementById('coolerLayers');
+  const coolerChips = document.getElementById('coolerChips');
+  const coolerClearBtn = document.getElementById('coolerClearBtn');
   const summaryText = document.getElementById('summaryText');
   const builderWaBtn = document.getElementById('builderWaBtn');
 
-  const updateBuilder = () => {
+  const flavorMetaMap = {};
+  flavorRows.forEach((r) => {
+    const base = r.dataset.baseFlavor;
+    flavorMetaMap[base] = {
+      color: r.dataset.color,
+      img1L: r.getAttribute('data-img-1l'),
+      img500ml: r.getAttribute('data-img-500ml'),
+      rowEl: r
+    };
+  });
+
+  const syncRowDisplays = () => {
+    flavorRows.forEach((row) => {
+      const activeKey = row.dataset.flavor;
+      row.querySelector('.qty-val').textContent = quantities[activeKey] || 0;
+    });
+  };
+
+  const updateBuilder = (animateLast = false) => {
     const entries = Object.entries(quantities).filter(([, qty]) => qty > 0);
     const total = entries.reduce((acc, [, qty]) => acc + qty, 0);
     totalBottlesEl.textContent = `${total} ${total === 1 ? 'botella' : 'botellas'}`;
 
+    if (coolerClearBtn) {
+      coolerClearBtn.hidden = total === 0;
+    }
+
     coolerLayers.innerHTML = '';
+    if (coolerChips) coolerChips.innerHTML = '';
+
     if (total === 0) {
       coolerEmpty.style.display = 'flex';
-      summaryText.textContent = `Cotización rápida para ${selectedPurpose}. Agrega botellas para personalizar tu mensaje.`;
+      if (coolerChips) coolerChips.hidden = true;
+      summaryText.textContent = `Cotización rápida para ${selectedPurpose}. Agrega botellas de 1 L o 500 ml para personalizar tu mensaje.`;
       const msg = `¡Hola Aguas Frescas El Mirador! Quiero una cotización de botellas de Aguas El Mirador para ${selectedPurpose}.`;
       builderWaBtn.href = `https://wa.me/526741065761?text=${encodeURIComponent(msg)}`;
       return;
     }
 
     coolerEmpty.style.display = 'none';
-    const maxHeight = 200;
-    const listParts = [];
 
-    entries.forEach(([flavor, qty]) => {
-      const row = [...flavorRows].find((r) => r.dataset.flavor === flavor);
-      const color = row ? row.dataset.color : '#F78E1E';
-      const layer = document.createElement('div');
-      layer.className = 'cooler-layer';
-      layer.style.background = color;
-      layer.style.height = `${Math.max(26, (qty / total) * maxHeight)}px`;
-      layer.textContent = `${qty}x ${flavor.split(' ')[0]}`;
-      coolerLayers.appendChild(layer);
-      listParts.push(`${qty} de ${flavor}`);
+    // Ajustar escala de las botellitas según cantidad total para que luzcan siempre proporcionadas
+    coolerLayers.classList.remove('density-lg', 'density-md', 'density-sm');
+    if (total <= 7) {
+      coolerLayers.classList.add('density-lg');
+    } else if (total <= 16) {
+      coolerLayers.classList.add('density-md');
+    } else {
+      coolerLayers.classList.add('density-sm');
+    }
+
+    const MAX_VISIBLE_BOTTLES = 24;
+    const visibleItems = bottleSequence.slice(0, MAX_VISIBLE_BOTTLES);
+
+    visibleItems.forEach((itemKey, idx) => {
+      const baseName = itemKey.replace(/\s*\([^)]+\)$/, '');
+      const sizeMatch = itemKey.match(/\(([^)]+)\)/);
+      const sizeStr = sizeMatch ? sizeMatch[1] : '1L';
+      const meta = flavorMetaMap[baseName] || {};
+      const imgSrc = sizeStr === '500ml' ? meta.img500ml : meta.img1L;
+
+      const bottleEl = document.createElement('div');
+      const isLastAdded = animateLast && idx === visibleItems.length - 1 && bottleSequence.length <= MAX_VISIBLE_BOTTLES;
+      bottleEl.className = `cooler-bottle-item ${sizeStr === '500ml' ? 'is-500ml' : 'is-1l'}${isLastAdded ? ' pop-in' : ''}`;
+      bottleEl.title = `${baseName} (${sizeStr}) · Clic para quitar 1`;
+
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = `${baseName} ${sizeStr}`;
+
+      const tag = document.createElement('span');
+      tag.className = 'cooler-bottle-size-tag';
+      tag.textContent = sizeStr === '500ml' ? '500' : '1L';
+
+      bottleEl.appendChild(img);
+      bottleEl.appendChild(tag);
+
+      bottleEl.addEventListener('click', () => {
+        if ((quantities[itemKey] || 0) > 0) {
+          quantities[itemKey] -= 1;
+          const removeIdx = bottleSequence.lastIndexOf(itemKey);
+          if (removeIdx !== -1) bottleSequence.splice(removeIdx, 1);
+          syncRowDisplays();
+          updateBuilder(false);
+        }
+      });
+
+      coolerLayers.appendChild(bottleEl);
+    });
+
+    if (bottleSequence.length > MAX_VISIBLE_BOTTLES) {
+      const moreBadge = document.createElement('div');
+      moreBadge.className = 'cooler-more-badge';
+      moreBadge.textContent = `+${bottleSequence.length - MAX_VISIBLE_BOTTLES} más`;
+      coolerLayers.appendChild(moreBadge);
+    }
+
+    const listParts = [];
+    if (coolerChips) coolerChips.hidden = false;
+
+    entries.forEach(([flavorKey, qty]) => {
+      const baseName = flavorKey.replace(/\s*\([^)]+\)$/, '');
+      const sizeMatch = flavorKey.match(/\(([^)]+)\)/);
+      const shortSize = sizeMatch ? sizeMatch[1] : '';
+      const meta = flavorMetaMap[baseName] || {};
+
+      if (coolerChips) {
+        const chip = document.createElement('span');
+        chip.className = 'cooler-chip';
+        chip.innerHTML = `<span class="cooler-chip-dot" style="background:${meta.color || '#F78E1E'}"></span>${qty}× ${baseName.split(' ')[0]} ${shortSize}`;
+        coolerChips.appendChild(chip);
+      }
+
+      listParts.push(`${qty} de ${flavorKey}`);
     });
 
     summaryText.textContent = `Tu pedido para ${selectedPurpose}: ${listParts.join(', ')}.`;
@@ -199,31 +343,66 @@ document.addEventListener('DOMContentLoaded', () => {
     builderWaBtn.href = `https://wa.me/526741065761?text=${encodeURIComponent(msg)}`;
   };
 
+  if (coolerClearBtn) {
+    coolerClearBtn.addEventListener('click', () => {
+      Object.keys(quantities).forEach((k) => { quantities[k] = 0; });
+      bottleSequence.length = 0;
+      syncRowDisplays();
+      updateBuilder(false);
+    });
+  }
+
   purposeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       purposeBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       selectedPurpose = btn.dataset.purpose;
-      updateBuilder();
+      updateBuilder(false);
     });
   });
 
   flavorRows.forEach((row) => {
-    const flavor = row.dataset.flavor;
+    const baseFlavor = row.dataset.baseFlavor;
     const valEl = row.querySelector('.qty-val');
-    quantities[flavor] = 0;
+    const thumbImg = row.querySelector('.flavor-thumb');
+    let activeSize = '1L';
+
+    const getKey = () => `${baseFlavor} (${activeSize})`;
+    quantities[`${baseFlavor} (1L)`] = 0;
+    quantities[`${baseFlavor} (500ml)`] = 0;
+
+    row.querySelectorAll('.b-size').forEach((sBtn) => {
+      sBtn.addEventListener('click', () => {
+        row.querySelectorAll('.b-size').forEach((b) => b.classList.remove('active'));
+        sBtn.classList.add('active');
+        activeSize = sBtn.dataset.bsize;
+        row.dataset.flavor = getKey();
+        valEl.textContent = quantities[getKey()] || 0;
+        if (thumbImg) {
+          thumbImg.src = activeSize === '500ml'
+            ? row.getAttribute('data-img-500ml')
+            : row.getAttribute('data-img-1l');
+          thumbImg.style.transform = activeSize === '500ml' ? 'scale(0.84)' : 'scale(1)';
+        }
+      });
+    });
 
     row.querySelector('.plus').addEventListener('click', () => {
-      quantities[flavor] += 1;
-      valEl.textContent = quantities[flavor];
-      updateBuilder();
+      const key = getKey();
+      quantities[key] = (quantities[key] || 0) + 1;
+      bottleSequence.push(key);
+      valEl.textContent = quantities[key];
+      updateBuilder(true);
     });
 
     row.querySelector('.minus').addEventListener('click', () => {
-      if (quantities[flavor] > 0) {
-        quantities[flavor] -= 1;
-        valEl.textContent = quantities[flavor];
-        updateBuilder();
+      const key = getKey();
+      if ((quantities[key] || 0) > 0) {
+        quantities[key] -= 1;
+        const removeIdx = bottleSequence.lastIndexOf(key);
+        if (removeIdx !== -1) bottleSequence.splice(removeIdx, 1);
+        valEl.textContent = quantities[key];
+        updateBuilder(false);
       }
     });
   });

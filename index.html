@@ -101,20 +101,55 @@
 
       <div class="hero-visual reveal delay-1">
         <div class="hero-showcase" id="heroShowcase">
-          <div class="showcase-card main-card tilt-card" data-parallax="-0.06" data-lightbox="assets/horchata.jpg" data-title="Horchata · 1 Litro" data-desc="La tradición que refresca tu alma. Cremosa y con el toque perfecto de canela.">
-            <img src="assets/horchata.jpg" alt="Agua de Horchata El Mirador" />
+          <div
+            class="showcase-card main-card showcase-horchata tilt-card"
+            data-parallax="-0.06"
+            data-lightbox="assets/productos/horchata-duo.webp"
+            data-title="Horchata Tradicional · 1 L y 500 ml"
+            data-desc="La tradición que refresca tu alma. Cremosa, suave y disponible en botellas de 1 Litro y 500 ml."
+          >
             <span class="showcase-tag">🔥 Más vendida</span>
+            <img src="assets/productos/horchata-duo.webp" alt="Agua de Horchata El Mirador 1L y 500ml" />
+            <div class="showcase-caption">
+              <strong>Horchata</strong>
+              <span>1 Litro · 500 ml</span>
+            </div>
           </div>
-          <div class="showcase-card side-card top-card tilt-card" data-parallax="0.08" data-lightbox="assets/limon-chia.jpg" data-title="Limón con Chía · 500 ml" data-desc="Con la frescura cítrica que solo Aguas El Mirador te puede dar.">
-            <img src="assets/limon-chia.jpg" alt="Agua de Limón con Chía El Mirador" />
+
+          <div
+            class="showcase-card side-card top-card showcase-jamaica tilt-card"
+            data-parallax="0.08"
+            data-lightbox="assets/productos/jamaica-duo.webp"
+            data-title="Jamaica Natural · 1 L y 500 ml"
+            data-desc="Auténtica infusión de flor de jamaica seleccionada, intensa, fresca y lista para disfrutar bien fría."
+          >
+            <span class="showcase-tag tag-ruby">🌺 Flor Natural</span>
+            <img src="assets/productos/jamaica-duo.webp" alt="Agua de Jamaica El Mirador 1L y 500ml" />
+            <div class="showcase-caption">
+              <strong>Jamaica Natural</strong>
+              <span>1 L · 500 ml</span>
+            </div>
           </div>
-          <div class="showcase-card side-card bottom-card tilt-card" data-parallax="-0.09" data-lightbox="assets/jamaica.jpg" data-title="Jamaica Natural · 1 Litro" data-desc="Auténtica infusión de flor de jamaica natural, fresca y ligera.">
-            <img src="assets/jamaica.jpg" alt="Agua de Jamaica El Mirador" />
+
+          <div
+            class="showcase-card side-card bottom-card showcase-limon tilt-card"
+            data-parallax="-0.09"
+            data-lightbox="assets/productos/limon-chia-duo.webp"
+            data-title="Limón con Chía · 1 L y 500 ml"
+            data-desc="Con la frescura cítrica y semillas naturales de chía que solo Aguas El Mirador te puede dar."
+          >
+            <span class="showcase-tag tag-lime">🍋 Con Chía Real</span>
+            <img src="assets/productos/limon-chia-duo.webp" alt="Agua de Limón con Chía El Mirador 1L y 500ml" />
+            <div class="showcase-caption">
+              <strong>Limón con Chía</strong>
+              <span>1 L · 500 ml</span>
+            </div>
           </div>
+
           <div class="floating-badge" data-parallax="0.12">
             <div class="floating-icon">✓</div>
             <div>
-              <strong>Calidad ISO</strong>
+              <strong>Calidad ISO · 1 L y 500 ml</strong>
               <span>Sellado higiénico garantizado</span>
             </div>
           </div>
@@ -157,25 +192,30 @@
   <section class="section catalogo-section" id="catalogo" data-theme="catalogo">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-eyebrow">Catálogo Interactivo</span>
+        <span class="section-eyebrow">Catálogo Fotográfico Real</span>
         <h2>Sabores que conquistan al primer trago</h2>
-        <p>Pasa el cursor sobre cada botella, haz clic para verla en alta resolución o pídela al instante por WhatsApp.</p>
+        <p>Alterna entre presentaciones de <strong>1 Litro</strong>, <strong>500 ml</strong> o <strong>Dúo</strong>, haz clic para ampliar cada botella en alta definición o pídela directo por WhatsApp.</p>
       </div>
 
       <div class="filter-bar reveal">
-        <button class="filter-btn active" data-filter="all">Todos los sabores</button>
-        <button class="filter-btn" data-filter="clasico">Clásicos 1 Litro</button>
-        <button class="filter-btn" data-filter="refrescante">Refrescantes 500 ml</button>
+        <button class="filter-btn active" data-filter="all" data-view-size="duo">Todas · Dúo 1L y 500ml</button>
+        <button class="filter-btn" data-filter="all" data-view-size="1l">Presentación 1 Litro</button>
+        <button class="filter-btn" data-filter="all" data-view-size="500ml">Presentación 500 ml</button>
         <button class="filter-btn" data-filter="temporada">Edición Temporada</button>
       </div>
 
       <div class="product-grid">
         <!-- Horchata -->
-        <article class="product-card tilt-card reveal" data-category="clasico">
+        <article class="product-card flavor-horchata tilt-card reveal" data-category="clasico" data-product-name="Agua de Horchata">
           <div class="card-glow"></div>
-          <div class="product-img-wrap" data-lightbox="assets/horchata.jpg" data-title="Horchata · 1 Litro" data-desc="La tradición que refresca tu alma. Bebida sabor horchata con el balance perfecto de arroz y canela, lista para disfrutar bien fría.">
-            <img src="assets/horchata.jpg" alt="Horchata El Mirador 1L" loading="lazy" />
-            <span class="product-badge badge-orange">1 Litro</span>
+          <div
+            class="product-img-wrap stage-horchata"
+            data-lightbox="assets/productos/horchata-duo.webp"
+            data-title="Horchata · 1 Litro y 500 ml"
+            data-desc="La tradición que refresca tu alma. Bebida sabor horchata con el balance perfecto de arroz y canela, disponible en 1 Litro y 500 ml."
+          >
+            <img src="assets/productos/horchata-duo.webp" alt="Horchata El Mirador" class="product-bottle-img" loading="lazy" />
+            <span class="product-badge badge-orange">1 L · 500 ml</span>
             <button class="zoom-btn" aria-label="Ver imagen de Horchata en grande">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -186,12 +226,19 @@
             </button>
           </div>
           <div class="product-body">
-            <div class="product-meta">Clásico Tradicional</div>
+            <div class="product-top-row">
+              <div class="product-meta">Clásico Tradicional</div>
+              <div class="size-switcher" role="group" aria-label="Tamaño de Horchata">
+                <button type="button" class="size-pill active" data-size="duo" data-img="assets/productos/horchata-duo.webp" data-badge="1 L · 500 ml" data-label="1 L y 500 ml">Dúo</button>
+                <button type="button" class="size-pill" data-size="1l" data-img="assets/productos/horchata-1l.webp" data-badge="1 Litro" data-label="1 Litro">1 L</button>
+                <button type="button" class="size-pill" data-size="500ml" data-img="assets/productos/horchata-500ml.webp" data-badge="500 ml" data-label="500 ml">500 ml</button>
+              </div>
+            </div>
             <h3>Horchata</h3>
-            <p>La tradición que refresca tu alma. Cremosa, suave y con auténtico aroma a canela.</p>
+            <p>La tradición que refresca tu alma. Cremosa, suave y con auténtico toque de canela en presentación familiar o individual.</p>
             <div class="product-footer">
               <a
-                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Horchata%20(1L).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Horchata%20(1%20L%20y%20500%20ml).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-card"
@@ -203,11 +250,16 @@
         </article>
 
         <!-- Jamaica -->
-        <article class="product-card tilt-card reveal delay-1" data-category="clasico">
+        <article class="product-card flavor-jamaica tilt-card reveal delay-1" data-category="clasico" data-product-name="Agua de Jamaica Natural">
           <div class="card-glow"></div>
-          <div class="product-img-wrap" data-lightbox="assets/jamaica.jpg" data-title="Jamaica Natural · 1 Litro" data-desc="Bebida sabor jamaica natural elaborada con flor seleccionada. Refrescante, ligera y perfecta para acompañar cualquier platillo.">
-            <img src="assets/jamaica.jpg" alt="Jamaica Natural El Mirador 1L" loading="lazy" />
-            <span class="product-badge badge-orange">1 Litro</span>
+          <div
+            class="product-img-wrap stage-jamaica"
+            data-lightbox="assets/productos/jamaica-duo.webp"
+            data-title="Jamaica Natural · 1 Litro y 500 ml"
+            data-desc="Bebida sabor jamaica natural elaborada con flor seleccionada. Refrescante, ligera y perfecta para acompañar cualquier platillo."
+          >
+            <img src="assets/productos/jamaica-duo.webp" alt="Jamaica Natural El Mirador" class="product-bottle-img" loading="lazy" />
+            <span class="product-badge badge-ruby">1 L · 500 ml</span>
             <button class="zoom-btn" aria-label="Ver imagen de Jamaica en grande">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -218,12 +270,19 @@
             </button>
           </div>
           <div class="product-body">
-            <div class="product-meta">Flor Natural</div>
+            <div class="product-top-row">
+              <div class="product-meta">Flor Natural</div>
+              <div class="size-switcher" role="group" aria-label="Tamaño de Jamaica">
+                <button type="button" class="size-pill active" data-size="duo" data-img="assets/productos/jamaica-duo.webp" data-badge="1 L · 500 ml" data-label="1 L y 500 ml">Dúo</button>
+                <button type="button" class="size-pill" data-size="1l" data-img="assets/productos/jamaica-1l.webp" data-badge="1 Litro" data-label="1 Litro">1 L</button>
+                <button type="button" class="size-pill" data-size="500ml" data-img="assets/productos/jamaica-500ml.webp" data-badge="500 ml" data-label="500 ml">500 ml</button>
+              </div>
+            </div>
             <h3>Jamaica Natural</h3>
-            <p>Color intenso y sabor inconfundible de flor de jamaica natural. Favorita en todo tipo de eventos.</p>
+            <p>Color rubí intenso y sabor inconfundible de flor de jamaica natural. Favorita en tiendas, comidas y eventos.</p>
             <div class="product-footer">
               <a
-                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Jamaica%20Natural%20(1L).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Jamaica%20Natural%20(1%20L%20y%20500%20ml).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-card"
@@ -235,11 +294,16 @@
         </article>
 
         <!-- Limón con Chía -->
-        <article class="product-card tilt-card reveal delay-2" data-category="refrescante">
+        <article class="product-card flavor-limon tilt-card reveal delay-2" data-category="refrescante" data-product-name="Agua de Limón con Chía">
           <div class="card-glow"></div>
-          <div class="product-img-wrap" data-lightbox="assets/limon-chia.jpg" data-title="Limón con Chía · 500 ml" data-desc="Con la frescura que solo Aguas El Mirador te puede dar. Toque cítrico vibrante combinado con semillas naturales de chía.">
-            <img src="assets/limon-chia.jpg" alt="Limón con Chía El Mirador 500ml" loading="lazy" />
-            <span class="product-badge badge-lime">500 ml</span>
+          <div
+            class="product-img-wrap stage-limon"
+            data-lightbox="assets/productos/limon-chia-duo.webp"
+            data-title="Limón con Chía · 1 Litro y 500 ml"
+            data-desc="Con la frescura que solo Aguas El Mirador te puede dar. Toque cítrico vibrante combinado con semillas reales de chía."
+          >
+            <img src="assets/productos/limon-chia-duo.webp" alt="Limón con Chía El Mirador" class="product-bottle-img" loading="lazy" />
+            <span class="product-badge badge-lime">1 L · 500 ml</span>
             <button class="zoom-btn" aria-label="Ver imagen de Limón con Chía en grande">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="7"></circle>
@@ -250,12 +314,19 @@
             </button>
           </div>
           <div class="product-body">
-            <div class="product-meta">Cítrico &amp; Ligero</div>
+            <div class="product-top-row">
+              <div class="product-meta">Cítrico &amp; Ligero</div>
+              <div class="size-switcher" role="group" aria-label="Tamaño de Limón con Chía">
+                <button type="button" class="size-pill active" data-size="duo" data-img="assets/productos/limon-chia-duo.webp" data-badge="1 L · 500 ml" data-label="1 L y 500 ml">Dúo</button>
+                <button type="button" class="size-pill" data-size="1l" data-img="assets/productos/limon-chia-1l.webp" data-badge="1 Litro" data-label="1 Litro">1 L</button>
+                <button type="button" class="size-pill" data-size="500ml" data-img="assets/productos/limon-chia-500ml.webp" data-badge="500 ml" data-label="500 ml">500 ml</button>
+              </div>
+            </div>
             <h3>Limón con Chía</h3>
-            <p>Con la frescura que solo Aguas El Mirador te puede dar. Hidratante y práctica presentación individual.</p>
+            <p>Frescura cítrica natural con semillas reales de chía. Ultra hidratante tanto en botella de 1 Litro como de 500 ml.</p>
             <div class="product-footer">
               <a
-                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Lim%C3%B3n%20con%20Ch%C3%ADa%20(500ml).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20Agua%20de%20Lim%C3%B3n%20con%20Ch%C3%ADa%20(1%20L%20y%20500%20ml).%20%C2%BFMe%20pueden%20dar%20informaci%C3%B3n%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-card"
@@ -267,10 +338,15 @@
         </article>
 
         <!-- Rompope -->
-        <article class="product-card tilt-card reveal delay-3" data-category="temporada">
+        <article class="product-card flavor-rompope tilt-card reveal delay-3" data-category="temporada" data-product-name="Rompope de Temporada">
           <div class="card-glow"></div>
-          <div class="product-img-wrap" data-lightbox="assets/rompope.jpg" data-title="Rompope · Edición de Temporada" data-desc="El rompope que anuncia la temporada. Disfrútalo bien frío o al tiempo con ese sabor casero inigualable.">
-            <img src="assets/rompope.jpg" alt="Rompope El Mirador Temporada" loading="lazy" />
+          <div
+            class="product-img-wrap stage-rompope"
+            data-lightbox="assets/productos/rompope-duo.webp"
+            data-title="Rompope · Edición de Temporada (1 L y 500 ml)"
+            data-desc="El rompope que anuncia la temporada. Disfrútalo bien frío o al tiempo con ese sabor casero y cremoso inigualable."
+          >
+            <img src="assets/productos/rompope-duo.webp" alt="Rompope El Mirador Temporada" class="product-bottle-img" loading="lazy" />
             <span class="product-badge badge-gold">Temporada</span>
             <button class="zoom-btn" aria-label="Ver imagen de Rompope en grande">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -282,12 +358,19 @@
             </button>
           </div>
           <div class="product-body">
-            <div class="product-meta">Edición Especial</div>
+            <div class="product-top-row">
+              <div class="product-meta">Edición Especial</div>
+              <div class="size-switcher" role="group" aria-label="Tamaño de Rompope">
+                <button type="button" class="size-pill active" data-size="duo" data-img="assets/productos/rompope-duo.webp" data-badge="Temporada · Dúo" data-label="1 L y 500 ml">Dúo</button>
+                <button type="button" class="size-pill" data-size="1l" data-img="assets/productos/rompope-duo.webp" data-badge="Temporada · 1 L" data-label="1 Litro">1 L</button>
+                <button type="button" class="size-pill" data-size="500ml" data-img="assets/productos/rompope-500ml.webp" data-badge="Temporada · 500 ml" data-label="500 ml">500 ml</button>
+              </div>
+            </div>
             <h3>Rompope</h3>
-            <p>El rompope que anuncia la temporada. Disfrútalo bien frío o al tiempo en tus celebraciones.</p>
+            <p>El rompope que anuncia la temporada. Cremoso, dorado e ideal para disfrutar bien frío o al tiempo en tus celebraciones.</p>
             <div class="product-footer">
               <a
-                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20el%20Rompope%20de%20temporada.%20%C2%BFEst%C3%A1%20disponible%3F"
+                href="https://wa.me/526741065761?text=%C2%A1Hola%20Aguas%20Frescas%20El%20Mirador!%20Me%20interesa%20pedir%20el%20Rompope%20de%20temporada%20(1%20L%20y%20500%20ml).%20%C2%BFEst%C3%A1%20disponible%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-card"
@@ -328,12 +411,24 @@
           </div>
 
           <div class="flavor-rows">
-            <div class="flavor-row" data-flavor="Horchata (1L)" data-color="#E7C89B">
+            <div
+              class="flavor-row"
+              data-base-flavor="Horchata"
+              data-flavor="Horchata (1L)"
+              data-color="#D9A05B"
+              data-img-1l="assets/productos/mini-horchata-1l.webp"
+              data-img-500ml="assets/productos/mini-horchata-500ml.webp"
+            >
               <div class="flavor-info">
-                <span class="flavor-dot" style="background:#E7C89B"></span>
+                <div class="flavor-thumb-wrap thumb-horchata">
+                  <img src="assets/productos/mini-horchata-1l.webp" alt="Botella Horchata" class="flavor-thumb" loading="lazy" />
+                </div>
                 <div>
                   <strong>Horchata</strong>
-                  <small>Botella 1 Litro</small>
+                  <div class="builder-size-pills">
+                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
+                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
+                  </div>
                 </div>
               </div>
               <div class="qty-control">
@@ -343,12 +438,24 @@
               </div>
             </div>
 
-            <div class="flavor-row" data-flavor="Jamaica Natural (1L)" data-color="#9B1B30">
+            <div
+              class="flavor-row"
+              data-base-flavor="Jamaica Natural"
+              data-flavor="Jamaica Natural (1L)"
+              data-color="#9E1B32"
+              data-img-1l="assets/productos/mini-jamaica-1l.webp"
+              data-img-500ml="assets/productos/mini-jamaica-500ml.webp"
+            >
               <div class="flavor-info">
-                <span class="flavor-dot" style="background:#9B1B30"></span>
+                <div class="flavor-thumb-wrap thumb-jamaica">
+                  <img src="assets/productos/mini-jamaica-1l.webp" alt="Botella Jamaica" class="flavor-thumb" loading="lazy" />
+                </div>
                 <div>
                   <strong>Jamaica Natural</strong>
-                  <small>Botella 1 Litro</small>
+                  <div class="builder-size-pills">
+                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
+                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
+                  </div>
                 </div>
               </div>
               <div class="qty-control">
@@ -358,12 +465,24 @@
               </div>
             </div>
 
-            <div class="flavor-row" data-flavor="Limón con Chía (500ml)" data-color="#84CC16">
+            <div
+              class="flavor-row"
+              data-base-flavor="Limón con Chía"
+              data-flavor="Limón con Chía (1L)"
+              data-color="#76B82A"
+              data-img-1l="assets/productos/mini-limon-chia-1l.webp"
+              data-img-500ml="assets/productos/mini-limon-chia-500ml.webp"
+            >
               <div class="flavor-info">
-                <span class="flavor-dot" style="background:#84CC16"></span>
+                <div class="flavor-thumb-wrap thumb-limon">
+                  <img src="assets/productos/mini-limon-chia-1l.webp" alt="Botella Limón con Chía" class="flavor-thumb" loading="lazy" />
+                </div>
                 <div>
                   <strong>Limón con Chía</strong>
-                  <small>Botella 500 ml</small>
+                  <div class="builder-size-pills">
+                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
+                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
+                  </div>
                 </div>
               </div>
               <div class="qty-control">
@@ -373,12 +492,24 @@
               </div>
             </div>
 
-            <div class="flavor-row" data-flavor="Rompope (Temporada)" data-color="#F59E0B">
+            <div
+              class="flavor-row"
+              data-base-flavor="Rompope"
+              data-flavor="Rompope (1L)"
+              data-color="#EAB308"
+              data-img-1l="assets/productos/mini-rompope.webp"
+              data-img-500ml="assets/productos/mini-rompope.webp"
+            >
               <div class="flavor-info">
-                <span class="flavor-dot" style="background:#F59E0B"></span>
+                <div class="flavor-thumb-wrap thumb-rompope">
+                  <img src="assets/productos/mini-rompope.webp" alt="Botella Rompope" class="flavor-thumb" loading="lazy" />
+                </div>
                 <div>
                   <strong>Rompope</strong>
-                  <small>Edición Temporada</small>
+                  <div class="builder-size-pills">
+                    <button type="button" class="b-size active" data-bsize="1L">1 L</button>
+                    <button type="button" class="b-size" data-bsize="500ml">500 ml</button>
+                  </div>
                 </div>
               </div>
               <div class="qty-control">
@@ -390,20 +521,24 @@
           </div>
         </div>
 
-        <!-- Visualizador líquido en vivo -->
+        <!-- Visualizador de Botellitas en Vivo -->
         <div class="builder-preview">
           <div class="cooler-visual">
             <div class="cooler-header">
               <span>Tu Selección</span>
-              <strong id="totalBottles">0 botellas</strong>
+              <div class="cooler-header-right">
+                <button type="button" class="cooler-clear-btn" id="coolerClearBtn" hidden>Vaciar</button>
+                <strong id="totalBottles">0 botellas</strong>
+              </div>
             </div>
             <div class="cooler-tank" id="coolerTank">
               <div class="cooler-empty" id="coolerEmpty">
                 <span>🧊</span>
-                <p>Agrega sabores para llenar tu hielera virtual</p>
+                <p>Agrega sabores con el botón <strong>+</strong> para ir acomodando tus botellitas aquí</p>
               </div>
-              <div class="cooler-layers" id="coolerLayers"></div>
+              <div class="cooler-bottles-stage" id="coolerLayers"></div>
             </div>
+            <div class="cooler-chips" id="coolerChips" hidden></div>
           </div>
 
           <div class="builder-summary">
@@ -565,8 +700,12 @@
             Visitar nuestro Instagram →
           </a>
         </div>
-        <div class="insta-logo-wrap">
-          <img src="assets/logo.jpg" alt="Aguas Frescas El Mirador Instagram" />
+        <div class="insta-bottles-wrap" aria-hidden="true">
+          <img src="assets/productos/mini-jamaica-1l.webp" alt="" class="insta-bottle b-1" loading="lazy" />
+          <img src="assets/productos/mini-horchata-1l.webp" alt="" class="insta-bottle b-2" loading="lazy" />
+          <img src="assets/productos/mini-limon-chia-1l.webp" alt="" class="insta-bottle b-3" loading="lazy" />
+          <img src="assets/productos/mini-rompope.webp" alt="" class="insta-bottle b-4" loading="lazy" />
+          <img src="assets/logo.jpg" alt="Aguas Frescas El Mirador Instagram" class="insta-badge-logo" />
         </div>
       </div>
     </div>
